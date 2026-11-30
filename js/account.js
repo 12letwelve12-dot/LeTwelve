@@ -22,7 +22,8 @@
     if (!user) { forms.hidden = false; signed.hidden = true; return; }
     forms.hidden = true; signed.hidden = false;
     document.getElementById('welcomeUser').textContent = `¡Hola${user.user_metadata?.full_name ? ', ' + user.user_metadata.full_name : ''}!`;
-    document.getElementById('signedInEmail').textContent = user.email || '';\n    const addr=localStorage.getItem('letwelve-account-address')||'';document.getElementById('savedAddress').textContent=addr||'No se agregaron direcciones.';document.getElementById('marketingOptIn').checked=localStorage.getItem('letwelve-marketing')==='true';
+    document.getElementById('signedInEmail').textContent = user.email || '';
+    const addr=localStorage.getItem('letwelve-account-address')||'';document.getElementById('savedAddress').textContent=addr||'No se agregaron direcciones.';document.getElementById('marketingOptIn').checked=localStorage.getItem('letwelve-marketing')==='true';
   }
   const profileMsg=document.getElementById('accountProfileMsg');
   const profileSay=t=>{if(profileMsg)profileMsg.textContent=t;};
