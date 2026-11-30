@@ -1,11 +1,11 @@
-const CACHE='letwelve-v2';
+const CACHE='letwelve-v3';
 const FILES=[
   './',
   './index.html',
   './css/styles.css',
   './js/app.js',
   './manifest.webmanifest',
-  './assets/letwelve-carwash-banner.jpg'
+  './assets/assetsletwelve-carwash-banner.jpg'
 ];
 
 self.addEventListener('install', event => {
