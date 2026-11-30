@@ -50,7 +50,14 @@ const common={
 "Una cultura en movimiento":"A culture in motion","La moda urbana recoge influencias de la música, el deporte, el arte y la vida en la calle.":"Streetwear draws inspiration from music, sport, art and street life.",
 "Identidad antes que reglas":"Identity over rules","No existe una única manera de vestir streetwear. Cada persona adapta las prendas a su propio lenguaje.":"There is no single way to dress in streetwear. Everyone makes it their own.",
 "Vestir con intención":"Dress with intention","Elegir ropa que te representa es una forma sencilla de mostrar tu personalidad sin tener que explicarla.":"Choosing clothes that represent you is a simple way to show your personality without explaining it.",
-"Tu carrito está vacío.":"Your bag is empty.","WELCOME TO LETWELVE":"WELCOME TO LETWELVE","GET 10% OFF":"GET 10% OFF","Déjanos tu nombre y correo y consigue un 10% de descuento en tu primera compra.":"Leave your name and email to get 10% off your first order.","Acepto recibir comunicaciones comerciales de LeTwelve.":"I agree to receive marketing communications from LeTwelve.","CONSEGUIR MI 10%":"GET MY 10%","Al registrarte, aceptas recibir comunicaciones comerciales de LeTwelve. Puedes darte de baja cuando quieras.":"By signing up, you agree to receive marketing communications from LeTwelve. You can unsubscribe at any time.",
+"Tu carrito está vacío.":"Your bag is empty.","La comodidad de siempre. Una identidad propia.":"Everyday comfort. A unique identity.",
+"CONOCE NUESTRA HISTORIA ↗":"OUR STORY ↗",
+"BARCELONA · STREETWEAR":"BARCELONA · STREETWEAR",
+"OWN YOUR":"OWN YOUR",
+"IDENTITY.":"IDENTITY.",
+"LETWELVE / XII":"LETWELVE / XII",
+"Privacidad":"Privacy","Términos":"Terms","YOUR BAG":"YOUR BAG","Tu carrito está vacío.":"Your bag is empty.",
+"WELCOME TO LETWELVE":"WELCOME TO LETWELVE","GET 10% OFF":"GET 10% OFF","Déjanos tu nombre y correo y consigue un 10% de descuento en tu primera compra.":"Leave your name and email to get 10% off your first order.","Acepto recibir comunicaciones comerciales de LeTwelve.":"I agree to receive marketing communications from LeTwelve.","CONSEGUIR MI 10%":"GET MY 10%","Al registrarte, aceptas recibir comunicaciones comerciales de LeTwelve. Puedes darte de baja cuando quieras.":"By signing up, you agree to receive marketing communications from LeTwelve. You can unsubscribe at any time.",
 "POLÍTICA DE PRIVACIDAD":"PRIVACY POLICY","TÉRMINOS Y CONDICIONES":"TERMS AND CONDITIONS","INFORMACIÓN LEGAL":"LEGAL INFORMATION",
 "1. Responsable del tratamiento":"1. Data controller","Responsable: [NOMBRE / RAZÓN SOCIAL]. Nombre comercial: LeTwelve. Domicilio: [DIRECCIÓN COMPLETA]. NIF: [NIF]. Correo de contacto: [EMAIL DE PRIVACIDAD]. Estos datos deben completarse antes de publicar.":"Controller: [NAME / LEGAL ENTITY]. Trading name: LeTwelve. Address: [FULL ADDRESS]. Tax ID: [TAX ID]. Contact email: [PRIVACY EMAIL]. Complete these details before publishing.",
 "2. Datos que podemos tratar":"2. Data we may process","Según las funciones que se activen, podremos tratar datos identificativos y de contacto (nombre, correo electrónico), datos necesarios para gestionar consultas y pedidos, y preferencias de comunicación. No introduzcas datos de pago en formularios de contacto.":"Depending on the features enabled, we may process identity and contact details (name, email), information needed to manage enquiries and orders, and communication preferences. Do not enter payment details in contact forms.",
@@ -86,7 +93,7 @@ function translateText(root){
 function apply(){
  const navText=lang==="es"?{"index.html":"Inicio","sobre-nosotros.html":"Sobre nosotros","shop.html":"Shop All","contacto.html":"Contacto","blog/index.html":"Blog","resenas.html":"Reseñas","cuenta.html":"MI CUENTA"}:{"index.html":"Home","sobre-nosotros.html":"About us","shop.html":"Shop All","contacto.html":"Contact","blog/index.html":"Blog","resenas.html":"Reviews","cuenta.html":"MY ACCOUNT"};
  document.querySelectorAll(".nav a").forEach(a=>{const href=a.getAttribute("href")||"";const k=href.split("?")[0].split("#")[0].replace(/^\.\.\//,"");if(navText[k])a.textContent=navText[k];});
- document.documentElement.lang=lang;
+ document.documentElement.lang=lang; if(lang==="en"){document.title=document.title.replace("Sobre nosotros","About us").replace("Contacto","Contact").replace("Reseñas","Reviews").replace("Mi cuenta","My account").replace("Política de privacidad","Privacy policy").replace("Términos y condiciones","Terms and conditions");}
  document.querySelectorAll("#langBtn").forEach(b=>b.textContent=lang==="es"?"ES / EN":"EN / ES");
  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=lang==="es"?({"announcement":"ENVÍO Y DEVOLUCIONES: INFORMACIÓN PRÓXIMAMENTE · 5% DE DESCUENTO EN CONJUNTOS"}[el.dataset.i18n]):common[el.textContent.trim()]||null;if(v)el.textContent=v;});
  translateText(document.body);
