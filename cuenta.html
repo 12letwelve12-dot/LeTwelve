@@ -16,12 +16,28 @@
       </form>
       <button id="forgotPassword" class="underlink account-forgot" type="button">¿Has olvidado tu contraseña?</button>
     </div>
-    <div id="signedInPanel" hidden><p class="eyebrow">LE TWELVE MEMBER</p><h2 id="welcomeUser">¡Bienvenido!</h2><p id="signedInEmail" class="form-note"></p><button id="signOut" class="button" type="button">CERRAR SESIÓN</button></div>
+    <div id="signedInPanel" class="account-profile" hidden>
+  <div class="account-profile-heading"><div><p class="eyebrow">LE TWELVE MEMBER</p><h1 id="welcomeUser">¡Hola!</h1><p class="account-intro">Gestiona tus datos y preferencias de LeTwelve.</p></div><span class="member-chip">MIEMBRO LETWELVE</span></div>
+  <div class="account-profile-layout">
+    <aside class="account-side-nav"><a class="selected" href="#account-contact">Perfil</a><a href="#account-orders">Órdenes</a></aside>
+    <div class="account-details">
+      <section class="account-detail-section" id="account-contact">
+        <div class="account-section-head"><h2>Contacto</h2><button class="account-outline-btn" id="editAccountEmail" type="button">Editar</button></div>
+        <div class="account-detail-card"><span>Correo electrónico</span><strong id="signedInEmail"></strong></div>
+        <form id="emailEditForm" class="account-inline-form" hidden><label for="accountNewEmail">Nuevo correo electrónico</label><input id="accountNewEmail" type="email" required><div><button class="account-outline-btn" type="button" id="cancelEmailEdit">Cancelar</button><button class="account-outline-btn dark" type="submit">Guardar</button></div></form>
+      </section>
+      <section class="account-detail-section"><div class="account-section-head"><h2>Direcciones</h2><button class="account-outline-btn" id="addAddress" type="button">Agregar</button></div><div class="account-detail-card address-card" id="addressDisplay"><span class="account-symbol">⌖</span><span id="savedAddress">No se agregaron direcciones.</span></div><form id="addressForm" class="account-inline-form" hidden><label for="accountAddress">Dirección</label><input id="accountAddress" maxlength="180" placeholder="Calle, número, ciudad y código postal" required><div><button class="account-outline-btn" type="button" id="cancelAddress">Cancelar</button><button class="account-outline-btn dark" type="submit">Guardar</button></div></form></section>
+      <section class="account-detail-section"><div class="account-section-head"><h2>Preferencias de marketing</h2></div><label class="account-detail-card marketing-card"><span>✉ &nbsp; Correo electrónico</span><input id="marketingOptIn" type="checkbox" aria-label="Aceptar comunicaciones por correo electrónico"></label><p class="account-hint">Puedes cambiar esta preferencia cuando quieras.</p></section>
+      <section class="account-logout"><button id="signOut" class="account-outline-btn" type="button">Cerrar sesión</button><button id="signOutAll" class="account-text-action" type="button">Cerrar sesión en todos los dispositivos</button></section>
+      <p id="accountProfileMsg" class="form-note" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
   </div>
 </main>
 <script src="js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/account.js"></script>
+<script src="js/account.js?v=2"></script>
 <footer><a href="index.html" class="footer-brand">LETWELVE / XII</a><span>BARCELONA · STREETWEAR</span><span><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></span></footer>
 <div class="drawer-backdrop" id="backdrop"></div><aside class="cart-drawer" id="cartDrawer" aria-label="Carrito"><div class="drawer-head"><h2>YOUR BAG</h2><button id="cartClose" type="button" aria-label="Cerrar">✕</button></div><div id="cartItems" class="cart-items"><p class="empty">Tu carrito está vacío.</p></div><div class="drawer-bottom"><form id="discountForm" class="cart-coupon"><label for="discountCode">Código de descuento</label><div class="coupon-entry"><input id="discountCode" type="text" placeholder="Introduce tu código" autocomplete="off"><button type="submit">Aplicar</button></div><small id="discountMessage" role="status"></small></form><div class="subtotal"><span>Subtotal</span><b id="subtotal">0 €</b></div><div class="subtotal coupon-total" id="cartTotalLine" hidden><span>Descuento (10%)</span><b id="cartDiscountAmount">-0 €</b></div><div class="subtotal grand-total"><span>Total</span><b id="cartTotal">0 €</b></div><button id="checkout" class="button" type="button">CONTINUAR AL PAGO</button><small>El pago externo aún no está configurado.</small></div></aside><script src="js/app.js"></script>
 <script src="js/i18n.js?v=5"></script>
