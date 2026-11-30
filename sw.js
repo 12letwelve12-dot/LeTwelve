@@ -1,4 +1,4 @@
-const CACHE='letwelve-v3';
+const CACHE='letwelve-v4';
 const FILES=[
   './',
   './index.html',
