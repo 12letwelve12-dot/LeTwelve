@@ -78,34 +78,64 @@ const common={
 };
 const keys=Object.keys(common).sort((a,b)=>b.length-a.length);
 const spanish={
-"Shop All":"Tienda","SHOP ALL":"TIENDA","BAG (":"BOLSA (","YOUR BAG":"TU BOLSA","THE COLLECTION":"LA COLECCIÓN","THE BLOG":"EL BLOG","LETWELVE JOURNAL":"DIARIO LETWELVE","BLACK":"NEGRO","CAMO":"CAMUFLAJE","Black Tracksuit":"Conjunto negro","Camo Tracksuit":"Conjunto de camuflaje","Prenda individual":"Prenda individual","Conjunto completo":"Conjunto completo","TWO FOUNDERS. ONE VISION.":"DOS FUNDADORES. UNA VISIÓN.","BARCELONA · STREETWEAR":"BARCELONA · MODA URBANA","OWN YOUR":"HAZ TUYA","IDENTITY.":"TU IDENTIDAD.","NOT JUST COMFORT. IT'S AN ATTITUDE.":"NO ES SOLO COMODIDAD. ES UNA ACTITUD.","DISCOVER SHOP":"DESCUBRIR TIENDA","WE ARE HERE TO HELP":"ESTAMOS AQUÍ PARA AYUDARTE","LETWELVE COMMUNITY":"COMUNIDAD LETWELVE","YOUR ACCOUNT":"TU CUENTA","LE TWELVE MEMBER":"MIEMBRO LETWELVE","WELCOME TO LETWELVE":"TE DAMOS LA BIENVENIDA A LETWELVE","GET 10% OFF":"OBTÉN UN 10% DE DESCUENTO","STYLE GUIDE":"GUÍA DE ESTILO","STREETWEAR":"MODA URBANA","HOW TO":"CÓMO HACERLO","CULTURE":"CULTURA","READ ARTICLE ↗":"LEER ARTÍCULO ↗","VIEW PRODUCT":"VER PRODUCTO","ADD TO BAG":"AÑADIR A LA BOLSA","CONTINUE TO CHECKOUT":"CONTINUAR AL PAGO","SEND MESSAGE":"ENVIAR MENSAJE","SUBMIT REVIEW":"PUBLICAR RESEÑA","LOG IN":"INICIAR SESIÓN","CREATE ACCOUNT":"CREAR CUENTA","LOG OUT":"CERRAR SESIÓN","HOME":"INICIO","ABOUT US":"SOBRE NOSOTROS","CONTACT":"CONTACTO","REVIEWS":"RESEÑAS","MY ACCOUNT":"MI CUENTA","EMPTY":"VACÍO"
+"Shop All":"Tienda","SHOP ALL":"TIENDA","BAG (":"BOLSA (","YOUR BAG":"TU BOLSA","THE COLLECTION":"LA COLECCIÓN","THE BLOG":"EL BLOG","LETWELVE JOURNAL":"DIARIO LETWELVE","BLACK":"NEGRO","CAMO":"CAMUFLAJE","Black Tracksuit":"Conjunto negro","Camo Tracksuit":"Conjunto de camuflaje","TWO FOUNDERS. ONE VISION.":"DOS FUNDADORES. UNA VISIÓN.","BARCELONA · STREETWEAR":"BARCELONA · MODA URBANA","OWN YOUR":"HAZ TUYA","IDENTITY.":"TU IDENTIDAD.","NOT JUST COMFORT. IT'S AN ATTITUDE.":"NO ES SOLO COMODIDAD. ES UNA ACTITUD.","DISCOVER SHOP":"DESCUBRIR TIENDA","WE ARE HERE TO HELP":"ESTAMOS AQUÍ PARA AYUDARTE","LETWELVE COMMUNITY":"COMUNIDAD LETWELVE","YOUR ACCOUNT":"TU CUENTA","LE TWELVE MEMBER":"MIEMBRO LETWELVE","WELCOME TO LETWELVE":"TE DAMOS LA BIENVENIDA A LETWELVE","GET 10% OFF":"OBTÉN UN 10% DE DESCUENTO","STYLE GUIDE":"GUÍA DE ESTILO","STREETWEAR":"MODA URBANA","HOW TO":"CÓMO HACERLO","CULTURE":"CULTURA","READ ARTICLE ↗":"LEER ARTÍCULO ↗","VIEW PRODUCT":"VER PRODUCTO","ADD TO BAG":"AÑADIR A LA BOLSA","CONTINUE TO CHECKOUT":"CONTINUAR AL PAGO","SEND MESSAGE":"ENVIAR MENSAJE","SUBMIT REVIEW":"PUBLICAR RESEÑA","LOG IN":"INICIAR SESIÓN","CREATE ACCOUNT":"CREAR CUENTA","LOG OUT":"CERRAR SESIÓN","HOME":"INICIO","ABOUT US":"SOBRE NOSOTROS","CONTACT":"CONTACTO","REVIEWS":"RESEÑAS","MY ACCOUNT":"MI CUENTA","MI CUENTA":"MI CUENTA","YOUR BAG":"TU BOLSA","Tu carrito está vacío.":"Tu carrito está vacío.",
+"YOUR BAG":"TU BOLSA","Shop All":"Tienda","SHOP ALL":"TIENDA","Black Tracksuit":"Conjunto negro","Camo Tracksuit":"Conjunto de camuflaje"
 };
-function translateText(root){
- if(lang!=="en")return;
- const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
- const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- for(const node of nodes){const raw=node.nodeValue,trim=raw.trim();if(!trim)continue;
-   if(common[trim]){node.nodeValue=raw.replace(trim,common[trim]);continue;}
-   let out=raw;for(const k of keys){if(k.length>12&&out.includes(k))out=out.split(k).join(common[k]);}
-   if(out!==raw)node.nodeValue=out;
- }
- root.querySelectorAll("input,textarea,select,button").forEach(el=>{
-  for(const a of ["placeholder","aria-label","title"]){const v=el.getAttribute(a);if(v&&common[v])el.setAttribute(a,common[v]);}
+const originalText=new WeakMap(), originalAttrs=new WeakMap(), originalTitles=new WeakMap();
+let applying=false;
+function translateNode(node){
+ if(!originalText.has(node))originalText.set(node,node.nodeValue);
+ let value=originalText.get(node);
+ const dict=lang==="es"?spanish:common;
+ const keys=Object.keys(dict).sort((a,b)=>b.length-a.length);
+ const trimmed=value.trim();
+ if(dict[trimmed]) value=value.replace(trimmed,dict[trimmed]);
+ else for(const k of keys){if(k.length>2&&value.includes(k))value=value.split(k).join(dict[k]);}
+ if(node.nodeValue!==value)node.nodeValue=value;
+}
+function translateAttributes(root){
+ root.querySelectorAll("input,textarea,select,button,a").forEach(el=>{
+  ["placeholder","aria-label","title","value"].forEach(attr=>{
+   if(!el.hasAttribute(attr))return;
+   let saved=originalAttrs.get(el);if(!saved){saved={};originalAttrs.set(el,saved);}
+   if(!(attr in saved))saved[attr]=el.getAttribute(attr);
+   const raw=saved[attr],dict=lang==="es"?spanish:common;
+   el.setAttribute(attr,dict[raw]||raw);
+  });
  });
 }
-function apply(){
- const navText=lang==="es"?{"index.html":"Inicio","sobre-nosotros.html":"Sobre nosotros","shop.html":"Tienda","contacto.html":"Contacto","blog/index.html":"Blog","resenas.html":"Reseñas","cuenta.html":"MI CUENTA"}:{"index.html":"Home","sobre-nosotros.html":"About us","shop.html":"Shop All","contacto.html":"Contact","blog/index.html":"Blog","resenas.html":"Reviews","cuenta.html":"MY ACCOUNT"};
- document.querySelectorAll(".nav a").forEach(a=>{const href=a.getAttribute("href")||"";const k=href.split("?")[0].split("#")[0].replace(/^\.\.\//,"");if(navText[k])a.textContent=navText[k];});
- document.documentElement.lang=lang; if(lang==="en"){document.title=document.title.replace("Sobre nosotros","About us").replace("Contacto","Contact").replace("Reseñas","Reviews").replace("Mi cuenta","My account").replace("Política de privacidad","Privacy policy").replace("Términos y condiciones","Terms and conditions");}
- document.querySelectorAll("#langBtn").forEach(b=>b.textContent=lang==="es"?"ES / EN":"EN / ES");\n document.querySelectorAll(".cart-link").forEach(b=>{const span=b.querySelector("#cartCount");b.firstChild.textContent=lang==="es"?"BOLSA (":"BAG (";});
- document.querySelectorAll("[data-i18n]").forEach(el=>{const v=lang==="es"?({"announcement":"ENVÍO Y DEVOLUCIONES: INFORMACIÓN PRÓXIMAMENTE · 5% DE DESCUENTO EN CONJUNTOS"}[el.dataset.i18n]):common[el.textContent.trim()]||null;if(v)el.textContent=v;});
- translateText(document.body);
- const n=document.querySelector("#detailName"),d=document.querySelector("#detailDescription");
- if(lang==="en"){if(n?.dataset.en)n.textContent=n.dataset.en;if(d?.dataset.en)d.textContent=d.dataset.en;}
- const add=document.querySelector("#detailAdd");if(add)add.textContent=lang==="es"?"AÑADIR A LA BOLSA":"ADD TO BAG";
+function translateTree(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(translateNode);
+ translateAttributes(root);
 }
-document.addEventListener("click",e=>{if(e.target.closest("#langBtn")){lang=lang==="es"?"en":"es";localStorage.setItem(key,lang);apply();}});
+function apply(){
+ if(applying)return;applying=true;
+ document.documentElement.lang=lang;
+ document.querySelectorAll("#langBtn").forEach(b=>b.textContent="ES / EN");
+ document.querySelectorAll(".nav a").forEach(a=>{
+  const href=(a.getAttribute("href")||"").replace(/^\.\.\//,"").split("?")[0];
+  const names={"index.html":["Inicio","Home"],"sobre-nosotros.html":["Sobre nosotros","About us"],"shop.html":["Tienda","Shop All"],"contacto.html":["Contacto","Contact"],"blog/index.html":["Blog","Blog"],"resenas.html":["Reseñas","Reviews"]};
+  const item=names[href];if(item)a.textContent=lang==="es"?item[0]:item[1];
+ });
+ document.querySelectorAll(".cart-link").forEach(b=>{
+  const count=b.querySelector("#cartCount");b.textContent=lang==="es"?"BOLSA (":"BAG (";if(count){b.appendChild(count);b.append(")");}
+ });
+ translateTree(document.body);
+ const add=document.querySelector("#detailAdd");if(add)add.textContent=lang==="es"?"AÑADIR A LA BOLSA":"ADD TO BAG";
+ const title=document.querySelector("title");if(title){if(!originalTitles.has(title))originalTitles.set(title,title.textContent);const raw=originalTitles.get(title);title.textContent=(lang==="es"?spanish:common)[raw]||raw;}
+ applying=false;
+}
+document.addEventListener("click",e=>{
+ if(e.target.closest("#langBtn")){lang=lang==="es"?"en":"es";localStorage.setItem(key,lang);apply();}
+});
 document.addEventListener("letwelve-product-loaded",apply);
-new MutationObserver(()=>{if(lang==="en")translateText(document.body);}).observe(document.documentElement,{childList:true,subtree:true});
+new MutationObserver(records=>{
+ if(applying)return;
+ for(const record of records){
+  record.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE)translateNode(node);else if(node.nodeType===Node.ELEMENT_NODE)translateTree(node);});
+ }
+}).observe(document.documentElement,{childList:true,subtree:true});
 apply();
 })();
