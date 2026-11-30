@@ -274,3 +274,14 @@
 .account-text-action{border:0;background:none;padding:10px 0;font:inherit;font-size:12px;cursor:pointer}
 #accountProfileMsg{margin-top:16px}
 @media(max-width:700px){.account-page{padding:38px 6% 65px}.account-profile-heading{align-items:flex-start;flex-direction:column}.account-profile-layout{grid-template-columns:1fr;gap:22px;padding-top:22px}.account-side-nav{position:static;flex-direction:row;border-bottom:1px solid #eee;padding-bottom:12px}.account-side-nav a{padding-right:18px}.account-details{width:100%}}
+
+/* Account page: clean customer profile layout, without marketing preferences */
+.account-authenticated .account-page>.eyebrow,
+.account-authenticated .account-page>.page-title{display:none}
+.account-authenticated .account-page{padding-top:48px}
+.account-authenticated .account-profile{max-width:920px}
+.account-authenticated .account-profile-heading{padding:10px 0 30px}
+.account-authenticated .account-profile-layout{grid-template-columns:190px minmax(0,590px);gap:clamp(35px,8vw,95px);padding-top:30px}
+.account-authenticated .account-detail-section{margin-bottom:26px}
+.account-authenticated .account-detail-card{background:#fff;border-radius:16px;box-shadow:0 3px 14px rgba(0,0,0,.06)}
+@media(max-width:700px){.account-authenticated .account-page{padding-top:30px}.account-authenticated .account-profile-layout{grid-template-columns:1fr;gap:22px}}
