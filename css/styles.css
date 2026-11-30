@@ -57,3 +57,20 @@
 @media screen and (max-width: 800px) {
   .hero > .hero-copy { left: 7% !important; right: auto !important; width: 86% !important; }
 }
+
+/* RESTORE HERO COPY TO LEFT (user requested previous layout) */
+@media screen and (min-width: 801px) {
+  .hero { position: relative !important; }
+  .hero > .hero-copy {
+    left: 7% !important;
+    right: auto !important;
+    top: 50% !important;
+    width: 36% !important;
+    max-width: 560px !important;
+    transform: translateY(-50%) !important;
+    text-align: left !important;
+  }
+}
+@media screen and (max-width: 800px) {
+  .hero > .hero-copy { left: 7% !important; right: auto !important; width: 86% !important; }
+}
