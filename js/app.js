@@ -15,7 +15,6 @@ if($("#cartOpen"))$("#cartOpen").onclick=()=>document.body.classList.add("cart-o
 if($("#cartClose"))$("#cartClose").onclick=()=>document.body.classList.remove("cart-open");
 if($("#backdrop"))$("#backdrop").onclick=()=>document.body.classList.remove("cart-open");
 if($("#discountForm"))$("#discountForm").onsubmit=e=>{e.preventDefault();const code=String($("#discountCode")?.value||"").trim().toUpperCase(),note=$("#discountMessage");if(code==="LETWELVE10"){coupon=code;localStorage.setItem("letwelve-coupon",coupon);if(note)note.textContent="Código LETWELVE10 aplicado: 10% de descuento.";}else{coupon="";localStorage.removeItem("letwelve-coupon");if(note)note.textContent="Código no válido. Comprueba que esté bien escrito.";}render();};
-if($("#discountForm"))$("#discountForm").onsubmit=e=>{e.preventDefault();const code=String($("#discountCode")?.value||"").trim().toUpperCase(),note=$("#discountMessage");if(code==="LETWELVE10"){coupon=code;localStorage.setItem("letwelve-coupon",coupon);if(note)note.textContent="Código LETWELVE10 aplicado: 10% de descuento.";}else{coupon="";localStorage.removeItem("letwelve-coupon");if(note)note.textContent="Código no válido. Comprueba que esté bien escrito.";}render();};
 if($("#checkout"))$("#checkout").onclick=()=>alert("El pago todavía no está conectado.");
 if($(".menu-toggle")&&$("#nav"))$(".menu-toggle").onclick=()=>$("#nav").classList.toggle("open");
 if($("#nav"))$("#nav").querySelectorAll("a").forEach(a=>a.onclick=()=>$("#nav").classList.remove("open"));
