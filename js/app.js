@@ -5,23 +5,16 @@ const money=n=>String(Number(n).toFixed(2)).replace(/\.00$/,"")+" €";
 const esc=v=>String(v??"").replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\'":"&#39;"}[c]));
 let coupon=localStorage.getItem("letwelve-coupon")==="LETWELVE10"?"LETWELVE10":"";
 function totals(){const subtotal=cart.reduce((n,x)=>n+(+x.price||0)*(+x.qty||1),0);const discount=coupon?subtotal*.10:0;return {subtotal,discount,total:subtotal-discount};}
-function render(){
-const count=$("#cartCount"),items=$("#cartItems"),sub=$("#subtotal");
-if(count)count.textContent=cart.reduce((n,x)=>n+(+x.qty||0),0);
+function render(){const count=$("#cartCount"),items=$("#cartItems"),sub=$("#subtotal");if(count)count.textContent=cart.reduce((n,x)=>n+(+x.qty||0),0);
 if(items)items.innerHTML=cart.length?cart.map((x,i)=>'<div class="cart-row"><img class="cart-thumb" src="'+esc(x.image||"")+'" alt="'+esc(x.name)+'" onerror="this.style.display=\'none\'"><div class="cart-row-info"><b>'+esc(x.name)+'</b><small>Talla '+esc(x.size||"—")+' · '+(+x.qty||1)+' ud.</small><small>'+money((+x.price||0)*(+x.qty||1))+'</small></div><button class="remove" data-remove="'+i+'">Eliminar</button></div>').join(""):'<p class="empty">Tu carrito está vacío.</p>';
-const t=totals();if(sub)sub.textContent=money(t.subtotal);
-const line=$("#cartDiscountAmount");if(line)line.textContent="-"+money(t.discount);
-const total=$("#cartTotal");if(total)total.textContent=money(t.total);
-const totalLine=$("#cartTotalLine");if(totalLine)totalLine.hidden=!coupon;
-const input=$("#discountCode");if(input&&document.activeElement!==input)input.value=coupon;
-const note=$("#discountMessage");if(note)note.textContent=coupon?"Código LETWELVE10 aplicado: 10% de descuento.":"";
-}
+const t=totals();if(sub)sub.textContent=money(t.subtotal);const line=$("#cartDiscountAmount");if(line)line.textContent="-"+money(t.discount);const total=$("#cartTotal");if(total)total.textContent=money(t.total);const totalLine=$("#cartTotalLine");if(totalLine)totalLine.hidden=!coupon;const input=$("#discountCode");if(input&&document.activeElement!==input)input.value=coupon;const note=$("#discountMessage");if(note)note.textContent=coupon?"Código LETWELVE10 aplicado: 10% de descuento.":"";}
 function save(){localStorage.setItem(KEY,JSON.stringify(cart));render();}
 window.LetwelveCart={add(item){let sku=item.sku||String(item.id||item.name)+"-"+(item.size||""),old=cart.find(x=>x.sku===sku),qty=Math.max(1,+item.qty||1);if(old)old.qty+=qty;else cart.push({...item,sku,qty});save();document.body.classList.add("cart-open");}};
 document.addEventListener("click",e=>{let b=e.target.closest("[data-remove]");if(b){cart.splice(+b.dataset.remove,1);save();}});
 if($("#cartOpen"))$("#cartOpen").onclick=()=>document.body.classList.add("cart-open");
 if($("#cartClose"))$("#cartClose").onclick=()=>document.body.classList.remove("cart-open");
 if($("#backdrop"))$("#backdrop").onclick=()=>document.body.classList.remove("cart-open");
+if($("#discountForm"))$("#discountForm").onsubmit=e=>{e.preventDefault();const code=String($("#discountCode")?.value||"").trim().toUpperCase(),note=$("#discountMessage");if(code==="LETWELVE10"){coupon=code;localStorage.setItem("letwelve-coupon",coupon);if(note)note.textContent="Código LETWELVE10 aplicado: 10% de descuento.";}else{coupon="";localStorage.removeItem("letwelve-coupon");if(note)note.textContent="Código no válido. Comprueba que esté bien escrito.";}render();};
 if($("#discountForm"))$("#discountForm").onsubmit=e=>{e.preventDefault();const code=String($("#discountCode")?.value||"").trim().toUpperCase(),note=$("#discountMessage");if(code==="LETWELVE10"){coupon=code;localStorage.setItem("letwelve-coupon",coupon);if(note)note.textContent="Código LETWELVE10 aplicado: 10% de descuento.";}else{coupon="";localStorage.removeItem("letwelve-coupon");if(note)note.textContent="Código no válido. Comprueba que esté bien escrito.";}render();};
 if($("#checkout"))$("#checkout").onclick=()=>alert("El pago todavía no está conectado.");
 if($(".menu-toggle")&&$("#nav"))$(".menu-toggle").onclick=()=>$("#nav").classList.toggle("open");
