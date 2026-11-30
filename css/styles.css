@@ -236,3 +236,41 @@
 
 .cart-row{grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px}.cart-thumb{width:64px;height:76px;object-fit:cover;background:#f3f3f3}.cart-row-info{min-width:0}.cart-coupon{padding:14px 0 18px;border-bottom:1px solid #eee;display:grid;gap:8px}.cart-coupon label{font-size:11px;font-weight:600}.coupon-entry{display:flex;gap:7px}.coupon-entry input{min-width:0;flex:1;padding:11px;border:1px solid #ddd;font-size:12px}.coupon-entry button{border:1px solid #111;background:#111;color:#fff;padding:0 14px;font-size:10px;cursor:pointer}.cart-coupon small{min-height:14px;font-size:10px;color:#666}.coupon-total{font-size:12px;color:#555;margin-top:8px}.grand-total{font-size:16px;font-weight:bold;margin-top:10px;padding-top:10px;border-top:1px solid #eee}.cart-row .remove{white-space:nowrap}@media(max-width:420px){.cart-drawer{padding:18px}.cart-row{grid-template-columns:54px minmax(0,1fr) auto;gap:8px}.cart-thumb{width:54px;height:66px}}
 .cart-row{grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px}.cart-thumb{width:64px;height:76px;object-fit:cover;background:#f3f3f3}.cart-row-info{min-width:0}.cart-coupon{padding:14px 0 18px;border-bottom:1px solid #eee;display:grid;gap:8px}.cart-coupon label{font-size:11px;font-weight:600}.coupon-entry{display:flex;gap:7px}.coupon-entry input{min-width:0;flex:1;padding:11px;border:1px solid #ddd;font-size:12px}.coupon-entry button{border:1px solid #111;background:#111;color:#fff;padding:0 14px;font-size:10px;cursor:pointer}.cart-coupon small{min-height:14px;font-size:10px;color:#666}.coupon-total{font-size:12px;color:#555;margin-top:8px}.grand-total{font-size:16px;font-weight:bold;margin-top:10px;padding-top:10px;border-top:1px solid #eee}.cart-row .remove{white-space:nowrap}@media(max-width:420px){.cart-drawer{padding:18px}.cart-row{grid-template-columns:54px minmax(0,1fr) auto;gap:8px}.cart-thumb{width:54px;height:66px}}
+/* Account profile inspired by a clean fashion-brand customer dashboard */
+.account-page{max-width:1180px;margin:0 auto;padding-top:64px;padding-bottom:90px;min-height:70vh}
+.account-page>.eyebrow{margin-bottom:10px}.account-page>.page-title{margin-bottom:34px}
+.account-profile{width:100%;max-width:1000px;margin:0 auto}
+.account-profile-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:12px 0 34px;border-bottom:1px solid #eee}
+.account-profile-heading h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.8px;margin:6px 0 8px}
+.account-profile-heading .eyebrow{font-weight:700;letter-spacing:2px}
+.account-intro{font-size:13px;color:#777;margin:0}
+.member-chip{border:1px solid #111;padding:10px 14px;font-size:10px;font-weight:700;letter-spacing:1.2px;white-space:nowrap}
+.account-profile-layout{display:grid;grid-template-columns:190px minmax(0,590px);gap:clamp(35px,8vw,110px);padding-top:36px}
+.account-side-nav{display:flex;flex-direction:column;gap:14px;align-self:start;position:sticky;top:24px}
+.account-side-nav a{color:#777;text-decoration:none;font-size:15px;padding:5px 0}
+.account-side-nav a.selected{color:#111;font-weight:700}
+.account-details{min-width:0}
+.account-detail-section{margin-bottom:30px}
+.account-section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:12px}
+.account-section-head h2{font-size:14px;margin:0;font-weight:700}
+.account-outline-btn{border:1px solid #ddd;border-radius:12px;background:#fff;color:#111;padding:9px 14px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.account-outline-btn:hover{border-color:#111}
+.account-outline-btn.dark{background:#111;color:#fff;border-color:#111}
+.account-detail-card{min-height:58px;border:1px solid #eee;border-radius:16px;box-shadow:0 3px 14px #0000000a;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:12px}
+.account-detail-card>span:first-child{color:#777}
+.account-detail-card strong{font-size:12px;font-weight:500;overflow-wrap:anywhere}
+.address-card{justify-content:flex-start;min-height:68px}
+.account-symbol{width:36px;height:36px;display:grid;place-items:center;background:#f6f6f6;border-radius:10px;color:#111;font-size:20px}
+.marketing-card{cursor:pointer;color:#111}
+.marketing-card>span{color:#111!important}
+.marketing-card input{width:38px;height:22px;accent-color:#111;cursor:pointer}
+.account-hint{font-size:10px;color:#888;margin:8px 2px}
+.account-inline-form{border:1px solid #eee;border-radius:14px;padding:16px;margin-top:10px;display:grid;gap:10px}
+.account-inline-form[hidden]{display:none}
+.account-inline-form label{font-size:11px;font-weight:600}
+.account-inline-form input{width:100%;padding:12px;border:1px solid #ddd;font:inherit;font-size:12px}
+.account-inline-form>div{display:flex;justify-content:flex-end;gap:8px}
+.account-logout{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
+.account-text-action{border:0;background:none;padding:10px 0;font:inherit;font-size:12px;cursor:pointer}
+#accountProfileMsg{margin-top:16px}
+@media(max-width:700px){.account-page{padding:38px 6% 65px}.account-profile-heading{align-items:flex-start;flex-direction:column}.account-profile-layout{grid-template-columns:1fr;gap:22px;padding-top:22px}.account-side-nav{position:static;flex-direction:row;border-bottom:1px solid #eee;padding-bottom:12px}.account-side-nav a{padding-right:18px}.account-details{width:100%}}
