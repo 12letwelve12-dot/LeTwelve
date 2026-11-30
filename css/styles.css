@@ -176,3 +176,39 @@
 @media(max-width:360px){
   .header .header-actions #langBtn{display:none}
 }
+
+/* Mobile hero: keep the brand mark clear of the headline */
+@media screen and (max-width: 800px) {
+  body .hero { min-height: 600px; height: 78svh; }
+  body .hero > .hero-copy {
+    left: 7% !important;
+    right: 7% !important;
+    top: 38% !important;
+    width: 86% !important;
+    max-width: none !important;
+    transform: translateY(-50%) !important;
+  }
+  body .hero > .hero-copy h1 {
+    font-size: clamp(44px, 11vw, 66px) !important;
+    line-height: .9 !important;
+    letter-spacing: -2.5px !important;
+    margin: 18px 0 24px !important;
+  }
+  body .hero > #heroBrandMark {
+    top: auto !important;
+    bottom: 7% !important;
+    right: 7% !important;
+    left: auto !important;
+    width: clamp(105px, 29vw, 155px) !important;
+    max-width: 34% !important;
+    max-height: 22% !important;
+    height: auto !important;
+    transform: none !important;
+  }
+}
+@media screen and (max-width: 380px) {
+  body .hero { min-height: 570px; }
+  body .hero > .hero-copy { top: 35% !important; }
+  body .hero > .hero-copy h1 { font-size: 43px !important; }
+  body .hero > #heroBrandMark { width: 100px !important; }
+}
