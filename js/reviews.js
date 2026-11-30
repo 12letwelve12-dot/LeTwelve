@@ -1,1 +1,91 @@
-const c=window.LETWELVE_CONFIG||{},ok=c.SUPABASE_URL&&c.SUPABASE_ANON_KEY&&!c.SUPABASE_URL.includes("PON_AQUI")&&!c.SUPABASE_ANON_KEY.includes("PON_AQUI"),list=document.getElementById("reviewsList"),form=document.getElementById("reviewForm"),msg=document.getElementById("reviewMessage");function esc(s){return String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));}async function load(){if(!ok){list.innerHTML="<p>Las reseñas aparecerán cuando se configure la base de datos.</p>";return;}try{let r=await fetch(c.SUPABASE_URL+"/rest/v1/reviews?select=name,rating,review,created_at&approved=eq.true&order=created_at.desc",{headers:{apikey:c.SUPABASE_ANON_KEY,Authorization:"Bearer "+c.SUPABASE_ANON_KEY}});if(!r.ok)throw 0;let d=await r.json();list.innerHTML=d.length?d.map(x=>`<article class="review-card"><b>${esc(x.name)}</b><div class="review-stars">${"★".repeat(x.rating)}${"☆".repeat(5-x.rating)}</div><p>${esc(x.review)}</p></article>`).join(""):"<p>Todavía no hay reseñas publicadas.</p>";}catch(e){list.textContent="No se han podido cargar las reseñas.";}}form.addEventListener("submit",async e=>{e.preventDefault();if(!ok){msg.textContent="No se ha enviado: falta configurar Supabase.";return;}let f=new FormData(form),payload={name:f.get("name"),rating:Number(f.get("rating")),review:f.get("review"),approved:false};try{let emailData=new FormData();emailData.append("name",payload.name);emailData.append("rating",String(payload.rating));emailData.append("review",payload.review);emailData.append("_subject","Nueva reseña en la web LeTwelve");emailData.append("_captcha","true");let mail=await fetch("https://formsubmit.co/ajax/12letwelve12@gmail.com",{method:"POST",body:emailData,headers:{"Accept":"application/json"}});if(!mail.ok)throw 0;let r=await fetch(c.SUPABASE_URL+"/rest/v1/reviews",{method:"POST",headers:{apikey:c.SUPABASE_ANON_KEY,Authorization:"Bearer "+c.SUPABASE_ANON_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(payload)});if(!r.ok)throw 0;msg.textContent="Reseña enviada por email y recibida para revisión. Se publicará cuando LeTwelve la apruebe.";form.reset();}catch(e){msg.textContent="No se ha podido enviar. Revisa la configuración.";}});load();
+(() => {
+  const c = window.LETWELVE_CONFIG || {};
+  const configured = /^https:\/\//.test(c.SUPABASE_URL || '') &&
+    c.SUPABASE_ANON_KEY && !/PON_AQUI|YOUR_|PLACEHOLDER/i.test(c.SUPABASE_URL + c.SUPABASE_ANON_KEY);
+  const list = document.getElementById('reviewsList');
+  const form = document.getElementById('reviewForm');
+  const msg = document.getElementById('reviewMessage');
+  if (!list || !form || !msg) return;
+
+  const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[char]));
+
+  async function loadReviews() {
+    if (!configured) {
+      list.textContent = 'Las reseñas no están disponibles: falta configurar Supabase.';
+      return;
+    }
+    try {
+      const response = await fetch(
+        c.SUPABASE_URL + '/rest/v1/reviews?select=name,rating,review,created_at&approved=eq.true&order=created_at.desc',
+        { headers: { apikey: c.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + c.SUPABASE_ANON_KEY } }
+      );
+      if (!response.ok) {
+        const detail = await response.text();
+        throw new Error('Supabase (' + response.status + '): ' + detail);
+      }
+      const reviews = await response.json();
+      list.innerHTML = reviews.length ? reviews.map(item => `
+        <article class="review-card">
+          <b>${escapeHTML(item.name)}</b>
+          <div class="review-stars" aria-label="${Number(item.rating)} de 5 estrellas">${'★'.repeat(Number(item.rating))}${'☆'.repeat(5 - Number(item.rating))}</div>
+          <p>${escapeHTML(item.review)}</p>
+        </article>`).join('') : '<p>Todavía no hay reseñas publicadas.</p>';
+    } catch (error) {
+      console.error('Error cargando reseñas:', error);
+      list.textContent = 'No se han podido cargar las reseñas. Comprueba los permisos de Supabase.';
+    }
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!configured) {
+      msg.textContent = 'No se ha podido publicar: falta configurar Supabase.';
+      return;
+    }
+    const data = new FormData(form);
+    const payload = {
+      name: String(data.get('name') || '').trim(),
+      rating: Number(data.get('rating')),
+      review: String(data.get('review') || '').trim(),
+      approved: true
+    };
+    if (!payload.name || !payload.review || !Number.isInteger(payload.rating) || payload.rating < 1 || payload.rating > 5) {
+      msg.textContent = 'Revisa el nombre, la valoración y el texto de la reseña.';
+      return;
+    }
+
+    const submit = form.querySelector('[type="submit"]');
+    if (submit) { submit.disabled = true; submit.textContent = 'PUBLICANDO…'; }
+    msg.textContent = 'Publicando tu reseña…';
+    try {
+      const response = await fetch(c.SUPABASE_URL + '/rest/v1/reviews', {
+        method: 'POST',
+        headers: {
+          apikey: c.SUPABASE_ANON_KEY,
+          Authorization: 'Bearer ' + c.SUPABASE_ANON_KEY,
+          'Content-Type': 'application/json',
+          Prefer: 'return=representation'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) {
+        const detail = await response.text();
+        throw new Error('Supabase (' + response.status + '): ' + detail);
+      }
+      form.reset();
+      msg.textContent = '¡Gracias! Tu reseña se ha publicado correctamente.';
+      await loadReviews();
+    } catch (error) {
+      console.error('Error publicando reseña:', error);
+      msg.textContent = error.message.includes('401') || error.message.includes('403')
+        ? 'Supabase está bloqueando la publicación. Ejecuta el SQL de configuración que está en el repositorio.'
+        : 'No se ha podido publicar. Revisa la conexión con Supabase.';
+    } finally {
+      if (submit) { submit.disabled = false; submit.textContent = 'PUBLICAR RESEÑA'; }
+    }
+  });
+
+  loadReviews();
+})();
