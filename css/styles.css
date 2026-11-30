@@ -35,3 +35,25 @@
   body .hero .hero-copy h1{font-size:clamp(46px,6.1vw,88px)!important;letter-spacing:-4px!important;}
 }
 @media (max-width:800px){body .hero .hero-copy{left:7%!important;right:auto!important;width:86%!important;}}
+
+/* FINAL HERO POSITION FIX: desktop copy on the RIGHT */
+@media screen and (min-width: 801px) {
+  .hero { position: relative !important; }
+  .hero > .hero-copy {
+    position: absolute !important;
+    left: auto !important;
+    right: 7% !important;
+    top: 50% !important;
+    width: 36% !important;
+    max-width: 560px !important;
+    transform: translateY(-50%) !important;
+    text-align: left !important;
+    z-index: 3 !important;
+  }
+  .hero > .hero-copy .eyebrow,
+  .hero > .hero-copy h1,
+  .hero > .hero-copy .button { position: relative !important; }
+}
+@media screen and (max-width: 800px) {
+  .hero > .hero-copy { left: 7% !important; right: auto !important; width: 86% !important; }
+}
