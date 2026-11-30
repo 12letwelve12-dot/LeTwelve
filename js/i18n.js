@@ -77,6 +77,9 @@ const common={
 "AVISO: Este texto es un borrador orientativo para completar. Antes de publicar la tienda, sustituye los campos pendientes y revisa el contenido con asesoramiento legal, especialmente para cumplir la normativa aplicable en España y la UE.":"NOTICE: This is a draft for guidance only. Before publishing, complete all missing fields and seek legal review, especially to ensure compliance with applicable Spanish and EU law."
 };
 const keys=Object.keys(common).sort((a,b)=>b.length-a.length);
+const spanish={
+"Shop All":"Tienda","SHOP ALL":"TIENDA","BAG (":"BOLSA (","YOUR BAG":"TU BOLSA","THE COLLECTION":"LA COLECCIÓN","THE BLOG":"EL BLOG","LETWELVE JOURNAL":"DIARIO LETWELVE","BLACK":"NEGRO","CAMO":"CAMUFLAJE","Black Tracksuit":"Conjunto negro","Camo Tracksuit":"Conjunto de camuflaje","Prenda individual":"Prenda individual","Conjunto completo":"Conjunto completo","TWO FOUNDERS. ONE VISION.":"DOS FUNDADORES. UNA VISIÓN.","BARCELONA · STREETWEAR":"BARCELONA · MODA URBANA","OWN YOUR":"HAZ TUYA","IDENTITY.":"TU IDENTIDAD.","NOT JUST COMFORT. IT'S AN ATTITUDE.":"NO ES SOLO COMODIDAD. ES UNA ACTITUD.","DISCOVER SHOP":"DESCUBRIR TIENDA","WE ARE HERE TO HELP":"ESTAMOS AQUÍ PARA AYUDARTE","LETWELVE COMMUNITY":"COMUNIDAD LETWELVE","YOUR ACCOUNT":"TU CUENTA","LE TWELVE MEMBER":"MIEMBRO LETWELVE","WELCOME TO LETWELVE":"TE DAMOS LA BIENVENIDA A LETWELVE","GET 10% OFF":"OBTÉN UN 10% DE DESCUENTO","STYLE GUIDE":"GUÍA DE ESTILO","STREETWEAR":"MODA URBANA","HOW TO":"CÓMO HACERLO","CULTURE":"CULTURA","READ ARTICLE ↗":"LEER ARTÍCULO ↗","VIEW PRODUCT":"VER PRODUCTO","ADD TO BAG":"AÑADIR A LA BOLSA","CONTINUE TO CHECKOUT":"CONTINUAR AL PAGO","SEND MESSAGE":"ENVIAR MENSAJE","SUBMIT REVIEW":"PUBLICAR RESEÑA","LOG IN":"INICIAR SESIÓN","CREATE ACCOUNT":"CREAR CUENTA","LOG OUT":"CERRAR SESIÓN","HOME":"INICIO","ABOUT US":"SOBRE NOSOTROS","CONTACT":"CONTACTO","REVIEWS":"RESEÑAS","MY ACCOUNT":"MI CUENTA","EMPTY":"VACÍO"
+};
 function translateText(root){
  if(lang!=="en")return;
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
@@ -91,10 +94,10 @@ function translateText(root){
  });
 }
 function apply(){
- const navText=lang==="es"?{"index.html":"Inicio","sobre-nosotros.html":"Sobre nosotros","shop.html":"Shop All","contacto.html":"Contacto","blog/index.html":"Blog","resenas.html":"Reseñas","cuenta.html":"MI CUENTA"}:{"index.html":"Home","sobre-nosotros.html":"About us","shop.html":"Shop All","contacto.html":"Contact","blog/index.html":"Blog","resenas.html":"Reviews","cuenta.html":"MY ACCOUNT"};
+ const navText=lang==="es"?{"index.html":"Inicio","sobre-nosotros.html":"Sobre nosotros","shop.html":"Tienda","contacto.html":"Contacto","blog/index.html":"Blog","resenas.html":"Reseñas","cuenta.html":"MI CUENTA"}:{"index.html":"Home","sobre-nosotros.html":"About us","shop.html":"Shop All","contacto.html":"Contact","blog/index.html":"Blog","resenas.html":"Reviews","cuenta.html":"MY ACCOUNT"};
  document.querySelectorAll(".nav a").forEach(a=>{const href=a.getAttribute("href")||"";const k=href.split("?")[0].split("#")[0].replace(/^\.\.\//,"");if(navText[k])a.textContent=navText[k];});
  document.documentElement.lang=lang; if(lang==="en"){document.title=document.title.replace("Sobre nosotros","About us").replace("Contacto","Contact").replace("Reseñas","Reviews").replace("Mi cuenta","My account").replace("Política de privacidad","Privacy policy").replace("Términos y condiciones","Terms and conditions");}
- document.querySelectorAll("#langBtn").forEach(b=>b.textContent=lang==="es"?"ES / EN":"EN / ES");
+ document.querySelectorAll("#langBtn").forEach(b=>b.textContent=lang==="es"?"ES / EN":"EN / ES");\n document.querySelectorAll(".cart-link").forEach(b=>{const span=b.querySelector("#cartCount");b.firstChild.textContent=lang==="es"?"BOLSA (":"BAG (";});
  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=lang==="es"?({"announcement":"ENVÍO Y DEVOLUCIONES: INFORMACIÓN PRÓXIMAMENTE · 5% DE DESCUENTO EN CONJUNTOS"}[el.dataset.i18n]):common[el.textContent.trim()]||null;if(v)el.textContent=v;});
  translateText(document.body);
  const n=document.querySelector("#detailName"),d=document.querySelector("#detailDescription");
