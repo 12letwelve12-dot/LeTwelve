@@ -22,3 +22,9 @@
 .header .nav a{white-space:nowrap}.account-page{min-height:62vh}.account-box form{display:grid;gap:18px}.account-box [hidden]{display:none!important}.account-forgot{margin-top:18px}.account-box button:disabled{opacity:.6;cursor:wait}
 @media(max-width:1050px){.header{grid-template-columns:45px 70px 1fr;gap:12px}.header .menu-toggle{display:block;grid-column:1;grid-row:1}.header .brand{grid-column:2;grid-row:1}.header .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #eee;padding:22px 5%;flex-direction:column;align-items:flex-start;gap:18px}.header .nav.open{display:flex}.header .header-actions{grid-column:3;grid-row:1;justify-content:flex-end;gap:10px}.header .text-btn{font-size:9px}}
 @media(max-width:480px){.header{padding:10px 4%;grid-template-columns:32px 48px 1fr;min-height:66px}.brand img{width:48px;height:44px}.header .header-actions{gap:8px}.header .text-btn{font-size:8px;letter-spacing:.4px}.header .nav{top:100%}.account-box{padding:18px}}
+
+
+/* Homepage hero copy positioned on the right, as requested */
+.hero-copy{left:auto;right:8%;width:min(38%,520px);transform:translateY(-50%);}
+.hero-copy h1{font-size:clamp(44px,6.2vw,86px);letter-spacing:-4px;}
+@media(max-width:800px){.hero-copy{left:7%;right:auto;width:86%;}.hero-copy h1{font-size:clamp(48px,12vw,76px);letter-spacing:-3px;}}
