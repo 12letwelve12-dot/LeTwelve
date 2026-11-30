@@ -138,6 +138,33 @@ const common={
 "CERRAR SESIÓN":"LOG OUT",
 "CONTINUAR AL PAGO":"CONTINUE TO CHECKOUT",
 "ENVÍO Y DEVOLUCIONES: INFORMACIÓN PRÓXIMAMENTE · 5% DE DESCUENTO EN CONJUNTOS":"SHIPPING & RETURNS: MORE INFORMATION SOON · 5% OFF FULL SETS"
+,"CONTACTO":"CONTACT",
+"RESEÑAS":"REVIEWS",
+"Opiniones de clientes":"Customer reviews",
+"Deja tu reseña":"Leave a review",
+"Comparte tu experiencia con LeTwelve y consulta las opiniones de la comunidad.":"Share your experience with LeTwelve and read the community's reviews.",
+"Cuéntanos cómo podemos ayudarte...":"Tell us how we can help...",
+"La comodidad de siempre.":"Everyday comfort.",
+"Una identidad propia.":"A unique identity.",
+"Sudadera + pantalón":"Hoodie + trousers",
+"Prenda individual":"Individual item",
+"Entra en cada producto para ver su descripción, elegir talla y añadirlo a la bolsa.":"Open each product to view its description, choose a size and add it to your bag.",
+"Tu nombre":"Your name",
+"tu@email.com":"you@email.com",
+"Cuéntanos qué te ha parecido...":"Tell us what you think...",
+"Selecciona una valoración":"Choose a rating",
+"Valoración":"Rating",
+"Tu opinión":"Your review",
+"Acepto que mi reseña y nombre se publiquen en la web.":"I agree to have my review and name published on the website.",
+"Conecta la base de datos para mostrar reseñas a todos los visitantes.":"Connect the database to display reviews to all visitors.",
+"Necesita configuración de Supabase y un servicio de email. Ver el archivo de instrucciones.":"Supabase and an email service need to be configured. See the instructions file.",
+"El primer envío requiere confirmar la dirección desde el correo de activación que enviará FormSubmit. Hasta completar esa confirmación, no se puede garantizar la recepción de mensajes.":"The first submission requires confirming the address through the activation email sent by FormSubmit. Messages cannot be guaranteed until this confirmation is complete.",
+"¿Tienes una duda, una queja o necesitas ayuda con tu pedido? Escríbenos.":"Have a question, a complaint or need help with your order? Get in touch.",
+"Envíos y devoluciones:":"Shipping and returns:",
+"información pendiente de confirmar por LeTwelve.":"details to be confirmed by LeTwelve.",
+"INFORMACIÓN LEGAL":"LEGAL INFORMATION",
+"Privacidad":"Privacy",
+"Términos":"Terms"
 };
 const keys=Object.keys(common).sort((a,b)=>b.length-a.length);
 const spanish={
