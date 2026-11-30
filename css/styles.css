@@ -74,3 +74,29 @@
 @media screen and (max-width: 800px) {
   .hero > .hero-copy { left: 7% !important; right: auto !important; width: 86% !important; }
 }
+
+
+/* Logo de marca a la derecha del texto del hero */
+.hero-brand-mark {
+  position: absolute;
+  z-index: 2;
+  width: clamp(180px, 25vw, 360px);
+  height: auto;
+  max-height: 72%;
+  object-fit: contain;
+  top: 50%;
+  right: 9%;
+  transform: translateY(-50%);
+  filter: drop-shadow(0 8px 22px rgba(0,0,0,.18));
+}
+@media (max-width: 800px) {
+  .hero-brand-mark {
+    width: clamp(115px, 31vw, 190px);
+    right: 5%;
+    top: auto;
+    bottom: 7%;
+    transform: none;
+    max-height: 30%;
+  }
+  .hero > .hero-copy { width: 86% !important; }
+}
