@@ -212,3 +212,24 @@
   body .hero > .hero-copy h1 { font-size: 43px !important; }
   body .hero > #heroBrandMark { width: 100px !important; }
 }
+
+/* Mobile Shop All: show products in two columns */
+@media screen and (max-width: 520px) {
+  body .products,
+  body .shop-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 12px !important;
+    row-gap: 24px !important;
+  }
+  body .products .product-image,
+  body .shop-products .product-image {
+    height: clamp(190px, 58vw, 260px) !important;
+  }
+  body .product-meta {
+    gap: 6px;
+    flex-direction: column;
+  }
+  body .product-meta h3 { font-size: 13px; }
+  body .product-meta p { font-size: 10px; }
+  body .product-meta strong { font-size: 12px; }
+}
