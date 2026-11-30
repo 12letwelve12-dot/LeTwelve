@@ -4,8 +4,8 @@ let lang=localStorage.getItem(key)||"es";
 const common={
 "ENVÍO Y DEVOLUCIONES: INFORMACIÓN PRÓXIMAMENTE · 5% DE DESCUENTO EN CONJUNTOS":"SHIPPING & RETURNS: MORE INFORMATION SOON · 5% OFF FULL SETS",
 "Inicio":"Home","Sobre nosotros":"About us","Contacto":"Contact","Reseñas":"Reviews","MI CUENTA":"MY ACCOUNT",
-"DESCUBRIR SHOP":"DISCOVER SHOP","VER PRODUCTO":"VIEW PRODUCT","AÑADIR A LA BOLSA":"ADD TO BAG","AÑADIR A LA BOLSA":"ADD TO BAG",
-"Tu carrito está vacío.":"Your bag is empty.","Subtotal":"Subtotal","CONTINUAR AL PAGO":"CONTINUE TO CHECKOUT",
+"DESCUBRIR SHOP":"DISCOVER SHOP","VER PRODUCTO":"VIEW PRODUCT","AÑADIR AL CARRITO":"ADD TO CART","AÑADIR A LA BOLSA":"ADD TO BAG",
+"Tu carrito está vacío.":"Your cart is empty.","Subtotal":"Subtotal","CONTINUAR AL PAGO":"CONTINUE TO CHECKOUT",
 "El descuento del 5% se aplica al comprar sudadera y pantalón juntos en una misma talla.":"The 5% discount applies when you buy a hoodie and trousers together in the same size.",
 "El pago externo aún no está configurado.":"External checkout is not set up yet.","Checkout externo pendiente de conectar.":"External checkout connection pending.",
 "THE COLLECTION":"THE COLLECTION","Tallas disponibles: XS — XL":"Available sizes: XS — XL",
@@ -169,7 +169,7 @@ const common={
 const keys=Object.keys(common).sort((a,b)=>b.length-a.length);
 const spanish={
 "moda urbana":"Streetwear","Moda urbana":"Streetwear","MODA URBANA":"STREETWEAR",
-"Shop All":"Tienda","SHOP ALL":"TIENDA","BAG (":"BOLSA (","YOUR BAG":"TU BOLSA","THE COLLECTION":"LA COLECCIÓN","THE BLOG":"EL BLOG","LETWELVE JOURNAL":"DIARIO LETWELVE","BLACK":"NEGRO","CAMO":"CAMUFLAJE","Black Tracksuit":"Conjunto negro","Camo Tracksuit":"Conjunto de camuflaje","TWO FOUNDERS. ONE VISION.":"DOS FUNDADORES. UNA VISIÓN.","BARCELONA · STREETWEAR":"BARCELONA · STREETWEAR","OWN YOUR":"OWN YOUR","IDENTITY.":"IDENTITY.","NOT JUST COMFORT. IT'S AN ATTITUDE.":"NOT JUST COMFORT. IT'S AN ATTITUDE.","DISCOVER SHOP":"DESCUBRIR TIENDA","WE ARE HERE TO HELP":"ESTAMOS AQUÍ PARA AYUDARTE","LETWELVE COMMUNITY":"COMUNIDAD LETWELVE","YOUR ACCOUNT":"TU CUENTA","LE TWELVE MEMBER":"MIEMBRO LETWELVE","WELCOME TO LETWELVE":"TE DAMOS LA BIENVENIDA A LETWELVE","GET 10% OFF":"OBTÉN UN 10% DE DESCUENTO","STYLE GUIDE":"GUÍA DE ESTILO","STREETWEAR":"STREETWEAR","HOW TO":"CÓMO HACERLO","CULTURE":"CULTURA","READ ARTICLE ↗":"LEER ARTÍCULO ↗","VIEW PRODUCT":"VER PRODUCTO","ADD TO BAG":"AÑADIR A LA BOLSA","CONTINUE TO CHECKOUT":"CONTINUAR AL PAGO","SEND MESSAGE":"ENVIAR MENSAJE","SUBMIT REVIEW":"PUBLICAR RESEÑA","LOG IN":"INICIAR SESIÓN","CREATE ACCOUNT":"CREAR CUENTA","LOG OUT":"CERRAR SESIÓN","HOME":"INICIO","ABOUT US":"SOBRE NOSOTROS","CONTACT":"CONTACTO","REVIEWS":"RESEÑAS","MY ACCOUNT":"MI CUENTA","MI CUENTA":"MI CUENTA","YOUR BAG":"TU BOLSA","Tu carrito está vacío.":"Tu carrito está vacío.",
+"Shop All":"Tienda","SHOP ALL":"TIENDA","BAG (":"CARRITO (","YOUR BAG":"TU CARRITO","THE COLLECTION":"LA COLECCIÓN","THE BLOG":"EL BLOG","LETWELVE JOURNAL":"DIARIO LETWELVE","BLACK":"NEGRO","CAMO":"CAMUFLAJE","Black Tracksuit":"Conjunto negro","Camo Tracksuit":"Conjunto de camuflaje","TWO FOUNDERS. ONE VISION.":"DOS FUNDADORES. UNA VISIÓN.","BARCELONA · STREETWEAR":"BARCELONA · STREETWEAR","OWN YOUR":"OWN YOUR","IDENTITY.":"IDENTITY.","NOT JUST COMFORT. IT'S AN ATTITUDE.":"NOT JUST COMFORT. IT'S AN ATTITUDE.","DISCOVER SHOP":"DESCUBRIR TIENDA","WE ARE HERE TO HELP":"ESTAMOS AQUÍ PARA AYUDARTE","LETWELVE COMMUNITY":"COMUNIDAD LETWELVE","YOUR ACCOUNT":"TU CUENTA","LE TWELVE MEMBER":"MIEMBRO LETWELVE","WELCOME TO LETWELVE":"TE DAMOS LA BIENVENIDA A LETWELVE","GET 10% OFF":"OBTÉN UN 10% DE DESCUENTO","STYLE GUIDE":"GUÍA DE ESTILO","STREETWEAR":"STREETWEAR","HOW TO":"CÓMO HACERLO","CULTURE":"CULTURA","READ ARTICLE ↗":"LEER ARTÍCULO ↗","VIEW PRODUCT":"VER PRODUCTO","ADD TO BAG":"AÑADIR A LA BOLSA","CONTINUE TO CHECKOUT":"CONTINUAR AL PAGO","SEND MESSAGE":"ENVIAR MENSAJE","SUBMIT REVIEW":"PUBLICAR RESEÑA","LOG IN":"INICIAR SESIÓN","CREATE ACCOUNT":"CREAR CUENTA","LOG OUT":"CERRAR SESIÓN","HOME":"INICIO","ABOUT US":"SOBRE NOSOTROS","CONTACT":"CONTACTO","REVIEWS":"RESEÑAS","MY ACCOUNT":"MI CUENTA","MI CUENTA":"MI CUENTA","YOUR BAG":"TU BOLSA","Tu carrito está vacío.":"Tu carrito está vacío.",
 "YOUR BAG":"TU BOLSA","Shop All":"Tienda","SHOP ALL":"TIENDA","Black Tracksuit":"Conjunto negro","Camo Tracksuit":"Conjunto de camuflaje"
 };
 const originalText=new WeakMap(), originalAttrs=new WeakMap(), originalTitles=new WeakMap();
@@ -211,10 +211,10 @@ function apply(){
   const item=names[href];if(item)a.textContent=lang==="es"?item[0]:item[1];
  });
  document.querySelectorAll(".cart-link").forEach(b=>{
-  const count=b.querySelector("#cartCount");b.textContent=lang==="es"?"BOLSA (":"BAG (";if(count){b.appendChild(count);b.append(")");}
+  const count=b.querySelector("#cartCount");b.textContent=lang==="es"?"CARRITO (":"BAG (";if(count){b.appendChild(count);b.append(")");}
  });
  translateTree(document.body);
- const add=document.querySelector("#detailAdd");if(add)add.textContent=lang==="es"?"AÑADIR A LA BOLSA":"ADD TO BAG";
+ const add=document.querySelector("#detailAdd");if(add)add.textContent=lang==="es"?"AÑADIR AL CARRITO":"ADD TO BAG";
  const title=document.querySelector("title");if(title){if(!originalTitles.has(title))originalTitles.set(title,title.textContent);const raw=originalTitles.get(title);title.textContent=(lang==="es"?spanish:common)[raw]||raw;}
  applying=false;
 }
