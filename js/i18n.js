@@ -164,7 +164,10 @@ const common={
 "información pendiente de confirmar por LeTwelve.":"details to be confirmed by LeTwelve.",
 "INFORMACIÓN LEGAL":"LEGAL INFORMATION",
 "Privacidad":"Privacy",
-"Términos":"Terms"
+"Términos":"Terms",
+"Conviértelo en un conjunto":"Turn it into a set",
+"Completa tu look con las dos prendas a juego":"Complete your look with the matching two-piece set",
+"VER CONJUNTO ↗":"VIEW THE SET ↗"
 };
 const keys=Object.keys(common).sort((a,b)=>b.length-a.length);
 const spanish={
