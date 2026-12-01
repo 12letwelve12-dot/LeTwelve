@@ -340,3 +340,12 @@
 @media(max-width:760px){
   .cross-sell-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
 }
+
+/* Upgrade individual item to its matching tracksuit set */
+.set-upgrade{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:22px 0 26px;padding:18px 20px;border:1px solid #d8d8d8;color:#111;text-decoration:none;transition:background .2s,border-color .2s}
+.set-upgrade:hover{background:#f7f7f7;border-color:#111}
+.set-upgrade-copy{display:grid;gap:5px}
+.set-upgrade-copy strong{font-size:13px;font-weight:600}
+.set-upgrade-copy small{font-size:11px;color:#666}
+.set-upgrade-action{font-size:10px;font-weight:700;letter-spacing:1px;white-space:nowrap}
+@media(max-width:600px){.set-upgrade{align-items:flex-start;flex-direction:column;gap:10px}}
