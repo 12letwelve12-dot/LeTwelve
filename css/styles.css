@@ -285,3 +285,18 @@
 .account-authenticated .account-detail-section{margin-bottom:26px}
 .account-authenticated .account-detail-card{background:#fff;border-radius:16px;box-shadow:0 3px 14px rgba(0,0,0,.06)}
 @media(max-width:700px){.account-authenticated .account-page{padding-top:30px}.account-authenticated .account-profile-layout{grid-template-columns:1fr;gap:22px}}
+
+/* Account page: wider profile and auth form */
+.account-page{max-width:1320px;padding-left:clamp(24px,6vw,90px);padding-right:clamp(24px,6vw,90px)}
+.account-box{width:min(100%,1120px);margin:0 auto}
+.account-profile{max-width:1160px}
+.account-profile-layout{grid-template-columns:minmax(180px,250px) minmax(0,760px);gap:clamp(40px,7vw,110px)}
+.account-details{width:100%}
+.account-detail-card,.account-inline-form{width:100%}
+#authForms{max-width:680px;margin:0 auto}
+#authForms .account-tabs,#authForms #accountForm{width:100%}
+#authForms #accountForm{display:grid;gap:18px}
+#authForms #accountForm label{display:grid;gap:8px}
+#authForms #accountForm input{width:100%;min-height:48px;padding:13px 15px;border:1px solid #ddd;font:inherit;font-size:14px}
+#authForms #accountSubmit{width:100%;min-height:50px}
+@media(max-width:700px){.account-page{padding-left:6%;padding-right:6%}.account-profile-layout{grid-template-columns:1fr}}
