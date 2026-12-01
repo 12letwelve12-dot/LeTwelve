@@ -316,3 +316,18 @@
 .cross-sell-meta h3{line-height:1.4}
 .cross-sell-meta span{white-space:nowrap}
 @media(max-width:760px){.cross-sell-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.cross-sell{padding-top:35px;padding-bottom:60px}}
+
+/* Cross-selling spans the full viewport width */
+.cross-sell.section-pad{
+  width:100vw;
+  max-width:none;
+  margin-left:calc(50% - 50vw);
+  box-sizing:border-box;
+  padding-left:clamp(20px,4vw,72px);
+  padding-right:clamp(20px,4vw,72px);
+}
+.cross-sell-grid{width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){
+  .cross-sell.section-pad{padding-left:18px;padding-right:18px}
+  .cross-sell-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
