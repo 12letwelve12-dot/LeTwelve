@@ -18,12 +18,22 @@
     if (/user already registered/i.test(m)) return 'Este correo ya tiene una cuenta. Prueba a iniciar sesión.';
     return m;
   };
+  async function loadAddress(user) {
+    const node = document.getElementById('savedAddress');
+    if (!node || !user || !client) return;
+    node.textContent = 'Cargando dirección…';
+    const { data, error } = await client.from('user_addresses').select('address').eq('user_id', user.id).maybeSingle();
+    if (error) { node.textContent = 'No se pudo cargar la dirección.'; profileSay(friendly(error)); return; }
+    node.textContent = data?.address || 'No se agregaron direcciones.';
+    const input = document.getElementById('accountAddress');
+    if (input) input.value = data?.address || '';
+  }
   function showUser(user) {
     if (!user) { forms.hidden = false; signed.hidden = true; document.body.classList.remove('account-authenticated'); return; }
     forms.hidden = true; signed.hidden = false; document.body.classList.add('account-authenticated');
     document.getElementById('welcomeUser').textContent = `¡Hola${user.user_metadata?.full_name ? ', ' + user.user_metadata.full_name : ''}!`;
     document.getElementById('signedInEmail').textContent = user.email || '';
-    const addr=localStorage.getItem('letwelve-account-address')||'';const addressNode=document.getElementById('savedAddress');if(addressNode)addressNode.textContent=addr||'No se agregaron direcciones.';
+    loadAddress(user);
   }
   const profileMsg=document.getElementById('accountProfileMsg');
   const profileSay=t=>{if(profileMsg)profileMsg.textContent=t;};
@@ -32,7 +42,7 @@
   document.getElementById('emailEditForm').addEventListener('submit',async e=>{e.preventDefault();const email=document.getElementById('accountNewEmail').value.trim().toLowerCase();try{const {error}=await client.auth.updateUser({email});if(error)throw error;profileSay('Te hemos enviado un correo para confirmar el cambio de dirección.');document.getElementById('emailEditForm').hidden=true;}catch(error){profileSay(friendly(error));}});
   document.getElementById('addAddress').addEventListener('click',()=>{document.getElementById('addressForm').hidden=false;document.getElementById('accountAddress').value=localStorage.getItem('letwelve-account-address')||'';});
   document.getElementById('cancelAddress').addEventListener('click',()=>document.getElementById('addressForm').hidden=true);
-  document.getElementById('addressForm').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('accountAddress').value.trim();localStorage.setItem('letwelve-account-address',v);document.getElementById('savedAddress').textContent=v;document.getElementById('addressForm').hidden=true;profileSay('Dirección guardada en este dispositivo.');});
+  document.getElementById('addressForm').addEventListener('submit',async e=>{e.preventDefault();const v=document.getElementById('accountAddress').value.trim();const {data:{user}}=await client.auth.getUser();if(!user){profileSay('Inicia sesión para guardar tu dirección.');return;}const button=document.querySelector('#addressForm button[type=submit]');button.disabled=true;try{const {error}=await client.from('user_addresses').upsert({user_id:user.id,address:v,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;document.getElementById('savedAddress').textContent=v;document.getElementById('addressForm').hidden=true;profileSay('Dirección guardada en tu cuenta.');}catch(error){profileSay(friendly(error));}finally{button.disabled=false;}});
   document.getElementById('signOutAll').addEventListener('click',async()=>{try{const {error}=await client.auth.signOut({scope:'global'});if(error)throw error;showUser(null);say('Has cerrado sesión en todos los dispositivos.');}catch(error){profileSay(friendly(error));}});
   document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => {
     mode = button.dataset.tab;
