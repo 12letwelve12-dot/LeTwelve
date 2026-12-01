@@ -300,3 +300,19 @@
 #authForms #accountForm input{width:100%;min-height:48px;padding:13px 15px;border:1px solid #ddd;font:inherit;font-size:14px}
 #authForms #accountSubmit{width:100%;min-height:50px}
 @media(max-width:700px){.account-page{padding-left:6%;padding-right:6%}.account-profile-layout{grid-template-columns:1fr}}
+
+/* Product page cross-selling */
+.cross-sell{padding-top:55px;padding-bottom:90px}
+.cross-sell-heading{margin-bottom:24px}
+.cross-sell-heading .eyebrow{margin-bottom:8px}
+.cross-sell-heading h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.8px;margin:0}
+.cross-sell-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cross-sell-card{display:block;color:inherit;text-decoration:none;min-width:0}
+.cross-sell-image{aspect-ratio:3/4;overflow:hidden;background:#f4f4f4}
+.cross-sell-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.cross-sell-card:hover .cross-sell-image img{transform:scale(1.035)}
+.cross-sell-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-top:12px}
+.cross-sell-meta h3,.cross-sell-meta span{font-size:12px;font-weight:500;margin:0}
+.cross-sell-meta h3{line-height:1.4}
+.cross-sell-meta span{white-space:nowrap}
+@media(max-width:760px){.cross-sell-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.cross-sell{padding-top:35px;padding-bottom:60px}}
