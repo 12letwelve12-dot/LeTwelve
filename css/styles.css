@@ -394,3 +394,6 @@
   .product-detail-info .detail-size,
   .product-detail-info .button{max-width:none}
 }
+
+/* Precio promocional destacado para los conjuntos */
+.detail-price-sale{display:flex;flex-direction:column;gap:8px;margin:2px 0 4px}.detail-price-main{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.detail-price-sale del{font-size:17px!important;color:#888;text-decoration-thickness:1px}.detail-price-sale strong{font-size:30px;color:#111;letter-spacing:-.8px}.detail-sale-badge{font-style:normal;background:#e52e80;color:#fff;padding:6px 9px;font-size:10px;font-weight:700;letter-spacing:1px}.detail-saving{display:inline-block;background:#fceaf2;color:#b51d60;padding:9px 12px;font-size:10px;font-weight:700;letter-spacing:.8px;width:max-content;max-width:100%}
