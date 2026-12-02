@@ -213,7 +213,9 @@ function apply(){
   const names={"index.html":["Inicio","Home"],"sobre-nosotros.html":["Sobre nosotros","About us"],"shop.html":["Tienda","Shop All"],"contacto.html":["Contacto","Contact"],"blog/index.html":["Blog","Blog"],"resenas.html":["Reseñas","Reviews"]};
   const item=names[href];if(item)a.textContent=lang==="es"?item[0]:item[1];
  });
- document.querySelectorAll(".cart-link").forEach(b=>{
+ document.querySelectorAll('a[href$="contacto.html"]').forEach(a=>{a.textContent=lang==="es"?"CONTACTO":"CONTACT";});
+  if(/contacto\.html$/.test(location.pathname)){const heading=document.querySelector("h1.page-title");if(heading)heading.textContent=lang==="es"?"CONTACTO":"CONTACT";}
+  document.querySelectorAll(".cart-link").forEach(b=>{
   const count=b.querySelector("#cartCount");b.textContent=lang==="es"?"CARRITO (":"BAG (";if(count){b.appendChild(count);b.append(")");}
  });
  translateTree(document.body);
