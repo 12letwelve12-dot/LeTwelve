@@ -184,7 +184,8 @@ function translateNode(node){
  const keys=Object.keys(dict).sort((a,b)=>b.length-a.length);
  const trimmed=value.trim();
  if(dict[trimmed]) value=value.replace(trimmed,dict[trimmed]);
- else for(const k of keys){if(k.length>2&&value.includes(k))value=value.split(k).join(dict[k]);}
+ else for(const k of keys){if(k.length>2&&!(lang==="es"&&k==="CONTACT"&&/CONTACTO/i.test(value))&&value.includes(k))value=value.split(k).join(dict[k]);}
+ if(lang==="es")value=value.replace(/CONTACTOO?/gi,"CONTACTO");
  if(node.nodeValue!==value)node.nodeValue=value;
 }
 function translateAttributes(root){
