@@ -1,4 +1,4 @@
-const CACHE='letwelve-v5';
+const CACHE='letwelve-v6';
 const ASSETS=[
   './css/styles.css',
   './js/app.js',
